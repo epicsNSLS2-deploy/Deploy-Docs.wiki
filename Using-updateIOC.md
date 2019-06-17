@@ -4,6 +4,8 @@
 
 `updateIOC` is a collection of scripts designed to update exsisting IOCs to use the new binary distribution format.
 
+**NOTE:** For `updateIOC` to run correctly, the binary executable must be located at the top of the st.cmd file in the target IOC.
+
 ### Installation
 
 `updateIOC` requires python3, install it with

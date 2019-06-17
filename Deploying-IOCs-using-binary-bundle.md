@@ -34,7 +34,7 @@ on Windows to initialize the IOCs. For some detectors, the IOC will be fully con
 
 After running `initIOC`, each IOC defined will have been cloned to the specified IOC directory, and initial configuration would have been performed. The `st.cmd` file will contain a call to running the ioc binary, and the `unique.cmd` file will contain all of the parameters that may require editing. The envPaths included with these generated IOCs are all dependent on the definition of `$SUPPORT_DIR` in the `unique.cmd` file, which should simplify re-pointing to newer versions.
 
-[Further details on running initIOC](https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki/initIOC-Doc)
+[Further details on running initIOC](https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki/Using-initIOC)
 
 Once all tweaks have been made, the IOC should be able to start with:
 ```

@@ -12,7 +12,7 @@ This document will explain how to create new distribution packages, and will als
 4. [Using installSynApps](https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki/Using-installSynApps)
 5. [Using ioc_deploy](https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki/Using-ioc_deploy)
 6. [Using initIOC](https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki/Using-initIOC)
-7. [Using updateIOC(https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki/Using-updateIOC)
+7. [Using updateIOC](https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki/Using-updateIOC)
 
 ### Important Links
 

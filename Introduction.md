@@ -1,0 +1,7 @@
+# Introduction to AD binary bundles
+
+In order to simplify the deployment of new areaDetector IOCs, scripts have been developed that can rapidly build EPICS base, synApps, and areaDetector without requiring user intervention for editing any configuration files. The scripts then extract all required binary files from the compilation directory and place them into a gzip tar archive. This archive can then be unpacked on any machine running the correct operating system and used to run EPICS detector IOCs.
+
+Building EPICS and its associated modules can often be a lengthy affair, and version control regarding which exact version of each module was compiled is often lost soon after the compilation is completed. In addition, it is often the case that each IOC server has a compiled version of areaDetector that is not updated for a very lengthy period. Consequently, this project aims to alleviate these problems by providing a solution in the form of a universally mounted NFS server, with unpacked binary bundles for each in-use operating system. Detector IOCs need only be re-pointed to the binaries on the NFS server, and rebooted. 
+
+Following this approach, updating IOCs to newer EPICS or areaDetector versions will be as simple as rebooting them provided they run off of the production binaries, or as simple as re-pointing the executable to a different version's directory. IOCs can now be deployed without having to recompile sources each time, and all detector driver versions can be standardized, as they will be run from the same binaries.

@@ -2,8 +2,8 @@
 
 There are a series of steps required to create a new areaDetector binary bundle. 
 
-a. [Setting up dev. environment](###Settingupdev.environment)  
-b. [Building from source](###Buildingfromsource)  
+a. [Setting up dev. environment](###Setting-up-dev.-environment)  
+b. [Building from source](###Building-from-source)  
 c. [Bundling](###Bundling)  
 d. [Unpacking](###Unpacking)
 
@@ -25,7 +25,7 @@ On windows, you may find most dependencies online:
 * [re2c](http://re2c.org/install/install.html)
 * [python](https://www.python.org/downloads/) - Used by scripts + build programs (python 3.* required)
 
-In both cases, make sure that these downloaded dependencies are in the system path. On linux, provided they were downloaded with the package manager this should already be the case. On windows, this can be done by typing `Environment Variables` into the start bar, and selecting `Edit Environment Variables -> Path`. To check if each module is in the path, open a command prompt and type the program name. If you receive a message that it is not a known program or batch file, please check again if it is correctly placed in the Path.
+In both cases, make sure that these downloaded dependencies are in the system path. On linux, provided they were downloaded with the package manager, this should already be the case. On windows, this can be done by typing `Environment Variables` into the start bar, and selecting `Edit Environment Variables -> Path`. To check if each module is in the path, open a command prompt and type the program name. If you receive a message that it is not a known program or batch file, please check again if it is correctly placed in the Path.
 
 ### Building from source
 
@@ -46,4 +46,6 @@ Next, you may choose to either run the GUI based installer, or run everything th
 
 **GUI Installer**
 
-To start the GUI installer, enter the root installSynApps directory, and type `./installGUI.py` on Linux, and `python installGUI.py` on windows. This will open a window with several buttons, a log, and a
+To start the GUI installer, enter the root installSynApps directory, and type `./installGUI.py` on Linux, and `python installGUI.py` on windows. This will open a window with several buttons, a log, and a panel describing a loaded install configuration. 
+
+From here, you may edit any detail of the installation from the `Edit` tab at the top of the window. `Edit Install Config` allows you to choose which modules to clone and build, of which versions, and the install location. `Edit Injectors` allows you to edit what contents will be injected into certain configuration files, including `ADCore/iocBoot/commonPlugins.cmd`, `ADCore/iocBoot/commonPlugin_settings.req`, and more. Finally, `Edit Build Flags` allows you to enforce areaDetector build configuration flags through the installation programs. For example, if compiling with an external JPEG library rather than the one in ADSupport, simply write JPEG_EXTERNAL=YES into the `Edit Build Flags` window and press apply.

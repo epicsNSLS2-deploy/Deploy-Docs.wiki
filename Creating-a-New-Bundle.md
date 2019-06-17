@@ -1,11 +1,8 @@
+[Return](https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki/Home)
+
 # Creating a new areaDetector binary bundle
 
 There are a series of steps required to create a new areaDetector binary bundle. 
-
-a. [Setting up dev. environment](###Setting-up-dev.-environment)  
-b. [Building from source](###Building-from-source)  
-c. [Bundling](###Bundling)  
-d. [Unpacking](###Unpacking)
 
 ### Setting up dev. environment
 

@@ -20,6 +20,7 @@ Parameter | Description
 --------|------------------
 IOC Type | Should be the same as its areaDetector repository name. `ADProsilica`, `ADPointGrey` etc. Note that `AD` must be at the start of this parameter
 IOC Name | Name of the IOC to be deployed. Usually `cam-` followed by a camera type and number. ex `cam-uvc1`
+Asyn Port | Name of the asyn port to which the NDArrays from the driver will be piped. Usually an all-caps shorthand of the driver name followed by a number
 IOC Port | The telnet port that the IOC will run on when started by procServer
 Cam Connection | A general parameter for whatever connection format the camera uses. Can be serial number, config path, IP etc.
 

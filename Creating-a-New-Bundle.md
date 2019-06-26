@@ -17,7 +17,7 @@ In addition to these packages which are required for the building process, it is
 On windows, you may find most dependencies online:
 * [git + tar](https://git-scm.com/download) - Make sure to select UNIX tools to get access to `tar`
 * [perl](http://strawberryperl.com/)
-* [make](https://mingw.org) - From MinGW you will need to get `make` and `wget`, as the EPICS build system uses Makefiles
+* [make](http://mingw.org) - From MinGW you will need to get `make` and `wget`, as the EPICS build system uses Makefiles
 * [Visual Studio](https://visualstudio.microsoft.com/downloads/) - On windows we use the Visual Studio compiler.
 * [re2c](http://re2c.org/install/install.html)
 * [python](https://www.python.org/downloads/) - Used by scripts + build programs (python 3.* required)

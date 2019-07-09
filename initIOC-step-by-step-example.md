@@ -154,7 +154,7 @@ ADProsilica    cam-ps1          PS1            4004          EX.AM.PLE.IP
 ADProsilica    cam-ps2          PS1            4005          IP.EXA.MPL.E
 ADLambda       cam-lambda       LAMBDA1        4006          /exam/ple/path
 ```
-The fully edited `CONFIGURE` file for this example can be seen [here](). Note that `ADSimDetector` does not require a connection parameter, and my test UVC camera uses its product ID of 25344 to connect. For Prosilica Cameras I would enter their IP address for the Cam Connection field, for Point Grey Cameras I would put their serial number etc.
+The fully edited `CONFIGURE` file for this example can be seen [here](https://github.com/epicsNSLS2-deploy/Deploy-Docs/blob/master/EXAMPLE_CONFIGURE). Note that `ADSimDetector` does not require a connection parameter, and my test UVC camera uses its product ID of 25344 to connect. For Prosilica Cameras I would enter their IP address for the Cam Connection field, for Point Grey Cameras I would put their serial number etc.
 
 ### Step 5 - Running the script
 
@@ -234,6 +234,9 @@ jwlodek@HP-Z6-G4-Workstation:/epics/iocs$ cd cam-sim1/
 jwlodek@HP-Z6-G4-Workstation:/epics/iocs/cam-sim1$ ls
 autosave  auto_settings.req  config  envPaths  st.cmd  unique.cmd
 ```
+
+If you would like to see the generated IOCs from running this example in more detail, please see them [here](https://github.com/epicsNSLS2-deploy/Deploy-Docs/tree/master/exampleIOCs)
+
 ### Step 6 - Cleanup and testing
 
 Once the script has been run and the IOCs have been deployed we are ready to do some cleanup and testing. Certain simpler IOCs such as `ADSimDetector` should be able to start without any further configuration. Let's take a look at the setup done by `initIOC`. Looking at the top of st.cmd, we see the path to the binary executable that actually starts the IOC process:

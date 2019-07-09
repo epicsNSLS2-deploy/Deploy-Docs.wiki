@@ -265,6 +265,7 @@ By default these parameters are both set to 1024. Some cameras (like `ADSimDetec
 
 Looking next at the `config` file, we see:
 ```
+jwlodek@HP-Z6-G4-Workstation:/epics/iocs/cam-sim1$ more config
 NAME=cam-sim1
 PORT=4000
 USER=softioc
@@ -272,13 +273,14 @@ HOST=localhost
 ```
 Whichever hostname you selected will be entered here along with the specified IOC name and port. The `auto_settings.req` autosave file is also generated with detector specific parameters:
 ```
+jwlodek@HP-Z6-G4-Workstation:/epics/iocs/cam-sim1$ more auto_settings.req
 file "simDetector_settings.req",    P=$(P),  R=cam1:
 file "simDetector_settings.req",    P=$(P),  R=cam2:
 file "NDStdArrays_settings.req",    P=$(P),  R=image1:
 file "NDStdArrays_settings.req",    P=$(P),  R=image2:
 file "commonPlugin_settings.req", P=$(P)
 ```
-For more complex IOCs, other dependency files may be required. For example, ADPointGrey uses a .substitutions file. `initIOCs` should be able to handle these dependencies as well, and will update them accordingly. 
+For more complex IOCs, other dependency files may be required. For example, ADPointGrey uses a .substitutions file. `initIOC` should be able to handle these dependencies as well, and will update them accordingly. 
 
 At this point, we should be ready to start the IOC. at this point, running `./st.cmd` will run the executable:
 ```
@@ -300,7 +302,10 @@ epicsEnvSet("ENGINEER", "J. Wlodek")
 .
 .
 .
+epics >
 ```
+Looks like our IOC starts correctly!
+
 Looking at one of the generated `ADProsilica` IOCs, we see a similiar structure, however because these GigE cameras require an IP to connect, the Cam Connection Parameter that was set in the `CONFIGURE` file comes into play. In the `st.cmd` file we see:
 ```
 prosilicaConfig("$(PORT)", "$(CAM-CONNECT)",  50, 0)
@@ -309,4 +314,38 @@ and in the `unique.cmd` file we see:
 ```
 epicsEnvSet("CAM-CONNECT", "EX.AM.PLE.IP")
 ```
-which was the dummy IP I provided in the `CONFIGURE` file. This is what allows `initIOC` to create an IOC that is able to connect to the camera, and this `CAM_CONNECT` variable is used by each connection type, including IP, serial number, or configuration file path. 
+which was the dummy IP I provided in the `CONFIGURE` file. This is what allows `initIOC` to create an IOC that is able to connect to the camera, and this `CAM_CONNECT` variable is used by each connection type, including IP, serial number, or configuration file path. We can check to see if the IOC will start (though obviously no camera will connect with IP EX.AM.PLE.IP):
+```
+jwlodek@HP-Z6-G4-Workstation:/epics/iocs/cam-ps1$ ./st.cmd 
+#!/ad-nfs/epics/prod/Ubuntu18/areaDetector/ADProsilica/iocs/prosilicaIOC/bin/linux-x86_64/prosilicaApp
+errlogInit(20000)
+< unique.cmd
+# ########################################
+# File containing Unique IOC parameters  #
+# Author: K. Gofron                      #
+# ########################################
+# Set this to the folder for support.
+# Two supported formats: 
+# base and support in one directory (must edit envPaths)
+# base inside support
+epicsEnvSet("SUPPORT_DIR", "/ad-nfs/epics/prod/Ubuntu18")
+# Maintainer
+epicsEnvSet("ENGINEER", "J. Wlodek")
+# IOC Information
+epicsEnvSet("PORT", "PS1")
+epicsEnvSet("IOC", "iocADProsilica")
+.
+.
+.
+auto_settings.sav: 1274 of 1274 PV's connected
+epics >
+```
+Looks like it worked!
+
+### Conclusion - Some notes and further resources
+
+`initIOC` is meant to accelerate new IOC deployment at NSLS2 beamlines. Though it is designed to be used with the new areaDetector binary bundle distribution, it can be used to rapidly prototype IOCs for any compiled location of epics base.
+
+If you wish to report an issue with initIOC, please create a ticket on the [issues page](https://github.com/epicsNSLS2-deploy/initIOC/issues). When creating a ticket, please specify whether it is an issue with running the script or with running the IOC after the script has completed. If requesting a new Driver to be supported, please label the ticket as such and describe which driver is required.
+
+If you wish to contribute to `initIOC` feel free to create a fork and make a pull request.

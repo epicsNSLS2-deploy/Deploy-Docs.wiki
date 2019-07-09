@@ -1,0 +1,239 @@
+[Return](https://github.com/epicsNSLS2-deploy/Deploy-Docs/wiki)
+
+# Step by Step example for using `initIOC`
+
+On this page I will go step by step deploying several IOCs using the `initIOC` script and will attach the output. Follow these steps when using `initIOC`.
+
+### Step 0 - `initIOC` dependancies
+
+We start by installing the dependencies for the script.
+```
+sudo apt install python3-dev git
+```
+I test the installation:
+```
+jwlodek@HP-Z6-G4-Workstation:~$ git --version
+git version 2.17.1
+jwlodek@HP-Z6-G4-Workstation:~$ python3 --version
+Python 3.6.8
+```
+both modules are installed and in the system path.
+
+### Step 1 - Download/Locate binary bundle
+
+Next we must locate a binary bundle to use. We can download one from the [website](), or we can point to one on the nfs, which is mounted on each IOC server at `/ad-nfs/epics/prod`. For this example I will be using an Ubuntu18 machine, and I have downloaded an Ubuntu18.04 binary bundle into `/ad-nfs/epics/prod/Ubuntu18/R3-6`.
+
+```
+jwlodek@HP-Z6-G4-Workstation:/ad-nfs/epics/prod/Ubuntu18$ wget -q https://epics.nsls2.bnl.gov/bundle/ubuntu/NSLS2_Pack_AD_3.6_Ubuntu_18.04.2_LTS_2019-06-07.tgz
+jwlodek@HP-Z6-G4-Workstation:/ad-nfs/epics/prod/Ubuntu18$ ls
+NSLS2_Pack_AD_3.6_Ubuntu_18.04.2_LTS_2019-06-07.tgz
+jwlodek@HP-Z6-G4-Workstation:/ad-nfs/epics/prod/Ubuntu18$ tar -xzf NSLS2_Pack_AD_3.6_Ubuntu_18.04.2_LTS_2019-06-07.tgz 
+jwlodek@HP-Z6-G4-Workstation:/ad-nfs/epics/prod/Ubuntu18$ ls
+areaDetector  calc                                                 README.txt
+asyn          generateEnvPaths.sh                                  seq
+autosave      iocStats                                             sscan
+base          modbus
+busy          NSLS2_Pack_AD_3.6_Ubuntu_18.04.2_LTS_2019-06-07.tgz
+jwlodek@HP-Z6-G4-Workstation:/ad-nfs/epics/prod/Ubuntu18$ 
+```
+Note that if your are using a bundle from the NFS server, you do not need to download and unpack it, you just need to identify a release version that suits your needs that is already unpacked on the server. 
+```
+jwlodek@HP-Z6-G4-Workstation:/ad-nfs/epics/prod/Ubuntu18$ more README.txt 
+NSLS2_Pack_AD_3.6_Ubuntu_18.04.2_LTS_2019-06-07.tgz
+
+Versions used in this deployment
+[folder name] : [git tag]
+
+base : R7.0.2.2
+modbus : R2-10-1
+ADProsilica : R2-5
+ADSimDetector : R2-9
+ADPluginBar : R2-1
+ADCompVision : R1-1-18-g02b0110
+ADPluginEdge : R1-2-12-geff0f71
+ADUVC : R1-1
+ADAndor3 : R2-2-11-gb5a0d98
+ADPilatus : R2-7
+ADPluginDmtx : R0-2-1-g15c778b
+areaDetector : R3-6
+asyn : R4-35
+autosave : R5-9
+busy : R1-7
+calc : R3-7-2
+iocStats : 3.1.15
+sscan : R2-11-1
+seq : R6-0
+```
+The `README` file tells me what versions and what modules are included in the distribution I selected. The one I am using has `base` R7.0.2.2, `ADSimDetector` R2-9, etc.
+
+### Step 2 - Download `initIOC`
+
+Next we need to download `initIOC`. I will do this in my `~/utils` directory, though you may do it where ever.
+```
+jwlodek@HP-Z6-G4-Workstation:~/Documents$ git clone https://github.com/epicsNSLS2-deploy/initIOC
+Cloning into 'initIOC'...
+remote: Enumerating objects: 103, done.
+remote: Counting objects: 100% (103/103), done.
+remote: Compressing objects: 100% (71/71), done.
+remote: Total 103 (delta 55), reused 69 (delta 30), pack-reused 0
+Receiving objects: 100% (103/103), 21.57 KiB | 5.39 MiB/s, done.
+Resolving deltas: 100% (55/55), done.
+jwlodek@HP-Z6-G4-Workstation:~/Documents$ cd initIOC/
+jwlodek@HP-Z6-G4-Workstation:~/Documents/initIOC$ ls
+CONFIGURE  initIOCs.py  README.md
+```
+
+### Step 3 - Edit `CONFIGURE`
+
+Next we must edit the `CONFIGURE` file. Open it using whichever text editor you prefer - I will use nano.
+```
+nano CONFIGURE
+```
+First, I set the location for the generated IOCs. For me this will be `/epics/iocs`.
+```
+# Top Level IOC directory (Where all your IOCs will be located)
+IOC_DIR=/epics/iocs
+```
+Next, I set the `TOP_BINARY_DIR` variable to the location of my previously unpacked binaries:
+```
+# Top Level dir containing compiled binaries.
+TOP_BINARY_DIR=/ad-nfs/epics/prod/Ubuntu18
+
+# If base and support are in different directories, set to NO, otherwise YES
+BINARIES_FLAT=YES
+```
+Note that I also set `BINARIES_FLAT` to `YES`. This is because the unpacked binary had the structure
+```
+-|
+ | - base
+ | - areaDetector
+ | - asyn
+```
+and not
+```
+-|
+ | - base
+ | - support
+       | - areaDetector
+       | - asyn
+```
+If the compiled binary location uses the latter structure it is important to set `BIANRIES_FLAT` to `NO`.
+
+Next, I set the `PREFIX` Variable to XF:10IDC-BI. Note that I did not include the second portion of the prefix in the brackets - this is autopopulated by the script to ensure each camera gets a unique prefix.
+```
+# All Camera PVs will be $Prefix{$(IOC Type)-Cam:#}
+# Ex: XF:10IDC-BI{UVC-Cam:2}
+PREFIX=XF:10IDC-BI
+```
+
+Looking toward the bottom of the file, I set the remaining variables for my distribution. Because I am deploying the IOCs on a local machine - my `HOSTNAME` is localhost, though this should be the name of the IOC server they are being deployed on. The `CA_ADDRESS` should be the channel access IP address , and the `ENGINEER` should be the IOC deployer.
+```
+# User or Engineer responsible for the IOC
+ENGINEER=J. Wlodek
+
+# Name of IOC host server (added to config file)
+HOSTNAME=localhost
+
+# Channel access address list IP
+CA_ADDRESS=127.0.0.255
+```
+
+### Step 4 - Select IOCs to Deploy
+
+While you have the `CONFIGURE` file open, note the table contained within it that describes which IOCs to deploy. For this example, I will deploy 3 ADSimDetector IOCs, and ADUVC IOC, and 2 ADProsilica IOCs. I will also deploy an ADLambda IOC despite my bundle distribution not having a compiled ADLambda driver, in order to demonstrate the behavior when the script cannot find the executable.
+
+Below is the table after I added all of the information to deploy these IOCs:
+```
+# IOC Type    IOC Name        Asyn Port      IOC Port      Cam Connection
+#-------------------------------------------------------------------------
+ADSimDetector  cam-sim1         SIM1           4000              NA
+ADSimDetector  cam-sim2         SIM1           4001              NA
+ADSimDetector  cam-sim3         SIM1           4002              NA
+ADUVC          cam-uvc1         UVC1           4003             25344
+ADProsilica    cam-ps1          PS1            4004          EX.AM.PLE.IP
+ADProsilica    cam-ps2          PS1            4005          IP.EXA.MPL.E
+ADLambda       cam-lambda       LAMBDA1        4006          /exam/ple/path
+```
+The fully edited `CONFIGURE` file for this example can be seen [here](). Note that `ADSimDetector` does not require a connection parameter, and my test UVC camera uses its product ID of 25344 to connect. For Prosilica Cameras I would enter their IP address for the Cam Connection field, for Point Grey Cameras I would put their serial number etc.
+
+### Step 5 - Running the script
+
+Now that I have set all required options for my deployment, I must still run the script. As I am on Linux, I can do this with `./initIOCs.py`
+```
+jwlodek@HP-Z6-G4-Workstation:~/Documents/initIOC$ ./initIOCs.py 
++----------------------------------------------------------------+
++ initIOCs, Version: v0.0.4                                      +
++ Author: Jakub Wlodek                                           +
++ Copyright (c): Brookhaven National Laboratory 2018-2019        +
++ This software comes with NO warranty!                          +
++----------------------------------------------------------------+
+
+IOC Dir already exits.
+
+-------------------------------------------
+Setup process for IOC cam-sim1
+-------------------------------------------
+IOC template cloned, converting st.cmd
+Generating auto_settings.req file for IOC cam-sim1.
+Updating unique file based on configuration
+Updating config file for procServer connection
+Performing cleanup for cam-sim1
+
+-------------------------------------------
+Setup process for IOC cam-sim2
+-------------------------------------------
+IOC template cloned, converting st.cmd
+Generating auto_settings.req file for IOC cam-sim2.
+Updating unique file based on configuration
+Updating config file for procServer connection
+Performing cleanup for cam-sim2
+
+-------------------------------------------
+Setup process for IOC cam-sim3
+-------------------------------------------
+IOC template cloned, converting st.cmd
+Generating auto_settings.req file for IOC cam-sim3.
+Updating unique file based on configuration
+Updating config file for procServer connection
+Performing cleanup for cam-sim3
+
+-------------------------------------------
+Setup process for IOC cam-uvc1
+-------------------------------------------
+ERROR - IOC with name cam-uvc1 already exists.
+-------------------------------------------
+Setup process for IOC cam-ps1
+-------------------------------------------
+IOC template cloned, converting st.cmd
+Generating auto_settings.req file for IOC cam-ps1.
+Updating unique file based on configuration
+Updating config file for procServer connection
+Performing cleanup for cam-ps1
+
+-------------------------------------------
+Setup process for IOC cam-ps2
+-------------------------------------------
+IOC template cloned, converting st.cmd
+Generating auto_settings.req file for IOC cam-ps2.
+Updating unique file based on configuration
+Updating config file for procServer connection
+Performing cleanup for cam-ps2
+
+-------------------------------------------
+Setup process for IOC cam-lambda
+-------------------------------------------
+IOC template cloned, converting st.cmd
+ERROR - Could not identify a compiled IOC binary for ADLambda, skipping
+```
+
+Note that I had already had an IOC with a name `cam-uvc1`, so that IOC was not generated. Also, because the `ADLambda` executable was not found, full configuration for the IOC was not completed. The remaining `ADSimDetector` IOCs and `ADProsilica` IOCs were generated as expected into the `/epics/iocs` directory:
+```
+jwlodek@HP-Z6-G4-Workstation:/epics/iocs$ ls
+cam-lambda  cam-ps1  cam-ps2  cam-sim1  cam-sim2  cam-sim3  cam-uvc1
+jwlodek@HP-Z6-G4-Workstation:/epics/iocs$ cd cam-sim1/
+jwlodek@HP-Z6-G4-Workstation:/epics/iocs/cam-sim1$ ls
+autosave  auto_settings.req  config  envPaths  st.cmd  unique.cmd
+```
+### Step 6 - Cleanup and testing
+
+Once the script has been run and the IOCs have been deployed we are ready to do some cleanup and testing. Certain simpler IOCs such as `ADSimDetector` should be able to start without any further configuration.

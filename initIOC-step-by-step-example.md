@@ -21,7 +21,7 @@ both modules are installed and in the system path.
 
 ### Step 1 - Download/Locate binary bundle
 
-Next we must locate a binary bundle to use. We can download one from the [website](), or we can point to one on the nfs, which is mounted on each IOC server at `/ad-nfs/epics/prod`. For this example I will be using an Ubuntu18 machine, and I have downloaded an Ubuntu18.04 binary bundle into `/ad-nfs/epics/prod/Ubuntu18/R3-6`.
+Next we must locate a binary bundle to use. We can download one from the [website](), or we can point to one on the nfs, which is mounted on each IOC server at `/ad-nfs/epics/prod`. For this example I will be using an Ubuntu18 machine, and I have downloaded an Ubuntu18.04 binary bundle into `/ad-nfs/epics/prod/Ubuntu18`.
 
 ```
 jwlodek@HP-Z6-G4-Workstation:/ad-nfs/epics/prod/Ubuntu18$ wget -q https://epics.nsls2.bnl.gov/bundle/ubuntu/NSLS2_Pack_AD_3.6_Ubuntu_18.04.2_LTS_2019-06-07.tgz

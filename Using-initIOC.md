@@ -30,7 +30,6 @@ Option | Description
 ---------|--------
 IOC_DIR | Location for iocs on the server. Usually `/epics/iocs`
 TOP_BINARY_DIR | Location of compiled epics base and support
-BINARIES_FLAT | Toggle that tells the script whether base and support are separated or if support modules are in the same dir as base
 ENGINEER | The engineer deploying the IOC
 PREFIX | IOC PV Prefix for the camera.
 HOSTNAME | Hostname of server on which the IOC is located
@@ -41,6 +40,14 @@ Once all of these configuration options are set and the IOCs are added to the ta
 ./initIOCs.py
 ```
 in the top level of this directory. **(Note that python3 is required for the script to run)**
+
+### GUI Usage
+
+The Graphic User Interface (GUI) allows the user to run initIOCs in a simpler graphical environment. All configure options are displayed as text fields, along with a log and the IOC table. To add an IOC to the table,
+you may enter it manually, or click the Add IOC button, and fill in the fields. You may save the configuration with the Save button, or execute the configuration with the Run button.
+
+Additional settings are available in the menubar. From there you may toggle popups, toggle prompts asking if you wish to add another IOC, clear the log and the IOC table, and more.
+
 
 ### Currently supported drivers
 
@@ -54,3 +61,4 @@ initIOCs.py relies on [ioc-template](https://github.com/epicsNSLS2-deploy/ioc-te
 * ADMerlin
 * ADSpinnaker
 * ADPointGrey
+* ADURL

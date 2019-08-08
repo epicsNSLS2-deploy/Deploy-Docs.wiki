@@ -47,7 +47,6 @@ Option | Description
 ---------|--------
 IOC_DIR | Set this to the target location for iocs on the server. Usually `/epics/iocs`. Note that this location can often provide limited write permissions. If this is the case, running the script with `sudo` will give the ability to deploy an IOC, but may require a change of ownership afterwords.
 TOP_BINARY_DIR | Location of unpacked binary tarball. You may point this to the locally unpacked binaries downloaded from the website, or the location of an nfs distribution. You may also point this to a set of locally compiled sources.
-BINARIES_FLAT | Toggle that tells the script whether base and support are separated or if support modules are in the same directory as base (ex. base, asyn, areaDetector are in the same dir vs. base and support are in same dir and asyn, areaDetector are inside support). If using a prebuilt bundle, this will most likely need to be set to `YES`. If pointing at compiled sources, this should be set to `NO`. 
 ENGINEER | The engineer deploying the IOC. Simply set this to your name and phone extention/email if applicable
 PREFIX | IOC PV Prefix for the camera. - Note that this is not the full PV prefix. This option will simply be the start of each PV Prefix. The script will attempt to autoassign a unique portion of the prefix into the form PREFIX{CAMERATYPE-Cam:#}, where PREFIX is this option, CAMERATYPE is taken from the IOC type, and # is a unique identifier that counts up from 1 and goes up by one for each camera deployed.
 HOSTNAME | Hostname of server on which the IOC is located
@@ -107,6 +106,10 @@ st.cmd
 ```
 on Windows.
 
+### initIOC options
+
+You may also run initIOCs with the `-i` option for a guided command line setup, or `-g` for a GUI version.
+
 ### Dependancies
 
 Depending on their contents, it is possible that there are additional external dependencies required to run IOCs from the binary distributions (Generally only on Linux). To fix a missing library error, you may simply run  the `dependencyInstall.sh` script from the IOC server. This script is available on the binary NFS at `/ad-nfs/epics/prod/dependencyInstall.sh`
@@ -115,11 +118,8 @@ If you run into an error along the lines of
 ```
 libflycapture.so was not found
 ```
-when attempting to run the IOC, start by running the dependency script as described above. If the error persists, it is most likely that the vendor library SDK needs to be placed into the system library path. These libraries are also located on the NFS server in `/ad-nfs/epics/prod/$OS/$VERSION/areaDetector/$DRIVER/lib/linux-x86_64`, with $OS representing the Debian version, VERSION representing the binary bundle version, and DRIVER representing the IOC type, ex. `ADProsilica`. Once you locate the missing file, you must add its location to the library search path. To do this, you may either set the `LD_LIBRARY_PATH` environment variable to the location of the missing file:
-```
-export LD_LIBRARY_PATH=$PATH_TO_MISSING_FILE:$LD_LIBRARY_PATH
-```
-Alternatively - the recommended solution is to copy the missing vendor libraries into a location on the local machine - typically /usr/local/lib, and adding that location to the `/etc/ld.so.conf.d/` directory. Create a file with:
+when attempting to run the IOC, start by running the dependency script as described above. If the error persists, it is most likely that the vendor library SDK needs to be placed into the system library path. initIOC should have generated either a dllPath.bat or a ldpath.sh script in the IOC directory. Run this script before starting the IOC to include the path to these vendor libraries. These libraries are also located on the NFS server in `/ad-nfs/epics/prod/$OS/$VERSION/areaDetector/$DRIVER/lib/linux-x86_64`, with $OS representing the Debian version, VERSION representing the binary bundle version, and DRIVER representing the IOC type, ex. `ADProsilica`. 
+Alternatively - another solution is to copy the missing vendor libraries into a location on the local machine - typically /usr/local/lib, and adding that location to the `/etc/ld.so.conf.d/` directory. Create a file with:
 ```
 sudo touch /etc/ld.so.conf.d/ioc.conf
 ```

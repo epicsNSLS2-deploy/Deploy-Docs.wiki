@@ -99,26 +99,6 @@ Next, I set the `TOP_BINARY_DIR` variable to the location of my previously unpac
 # Top Level dir containing compiled binaries.
 TOP_BINARY_DIR=/ad-nfs/epics/prod/Ubuntu18
 
-# If base and support are in different directories, set to NO, otherwise YES
-BINARIES_FLAT=YES
-```
-Note that I also set `BINARIES_FLAT` to `YES`. This is because the unpacked binary had the structure
-```
--|
- | - base
- | - areaDetector
- | - asyn
-```
-and not
-```
--|
- | - base
- | - support
-       | - areaDetector
-       | - asyn
-```
-If the compiled binary location uses the latter structure it is important to set `BIANRIES_FLAT` to `NO`.
-
 Next, I set the `PREFIX` Variable to XF:10IDC-BI. Note that I did not include the second portion of the prefix in the brackets - this is autopopulated by the script to ensure each camera gets a unique prefix.
 ```
 # All Camera PVs will be $Prefix{$(IOC Type)-Cam:#}
@@ -344,6 +324,23 @@ auto_settings.sav: 1274 of 1274 PV's connected
 epics >
 ```
 Looks like it worked!
+
+### Guided Usage
+
+If you would like to have a guided usage for initIOCs, simply run the following:
+```
+./initIOCs.py -i
+```
+This will prompt you to enter all required information, and thus does not require the CONFIGURE file.
+
+### Using the GUI
+
+When using the GUI version of initIOC, make sure you have tkinter installed for python3, then run:
+```
+./initIOCs.py -g
+```
+
+This will open a tkinter window with fields to enter all necessary options. Simply fill them out as you would the CONFIGURE file, and select `RUN`.
 
 ### Conclusion - Some notes and further resources
 

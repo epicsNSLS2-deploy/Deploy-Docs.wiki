@@ -98,6 +98,7 @@ Next, I set the `TOP_BINARY_DIR` variable to the location of my previously unpac
 ```
 # Top Level dir containing compiled binaries.
 TOP_BINARY_DIR=/ad-nfs/epics/prod/Ubuntu18
+```
 
 Next, I set the `PREFIX` Variable to XF:10IDC-BI. Note that I did not include the second portion of the prefix in the brackets - this is autopopulated by the script to ensure each camera gets a unique prefix.
 ```

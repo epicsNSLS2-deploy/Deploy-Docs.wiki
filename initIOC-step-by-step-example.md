@@ -89,7 +89,7 @@ Next we must edit the `CONFIGURE` file. Open it using whichever text editor you 
 ```
 nano CONFIGURE
 ```
-First, I set the location for the generated IOCs. For me this will be `/epics/iocs`.
+First, I set the location for the generated IOCs. For me this will be `/epics/iocs`. Keep in mind that you must have write access to this directory for the script to work, as it will be creating the iocs here.
 ```
 # Top Level IOC directory (Where all your IOCs will be located)
 IOC_DIR=/epics/iocs

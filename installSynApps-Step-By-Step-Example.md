@@ -24,8 +24,8 @@ Next we use git to clone `installSynApps`:
 ```
 git clone https://github.com/epicsNSLS2-deploy/installSynApps
 ```
-**Optional**
-If we installed `python3-pip` and `python3-virtualenv`, we can take this time to create a virtual environment for running `installSynApps`. This is good practice because it avoids using system python modules, and it will allow us to install some useful python modules. To do this, run the following:
+**Optional**  
+If we installed `python3-pip` and `python3-venv`, we can take this time to create a virtual environment for running `installSynApps`. This is good practice because it avoids using system python modules, and it will allow us to install some useful python modules. To do this, run the following:
 ```
 mkdir isaPythonEnv
 cd isaPythonEnv

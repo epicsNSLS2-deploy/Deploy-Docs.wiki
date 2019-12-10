@@ -161,7 +161,7 @@ The fully edited `CONFIGURE` file for this example can be seen [here](https://gi
 
 ### Step 5 - Running the script
 
-Now that I have set all required options for my deployment, I must still run the script. As I am on Linux, I can do this with `./initIOCs.py`
+Now that I have set all required options for my deployment, I must still run the script. As I am on Linux, I can do this with `./initIOCs.py -p`
 ```
 jwlodek@HP-Z6-G4-Workstation:~/Documents/initIOC$ ./initIOCs.py 
 +----------------------------------------------------------------+

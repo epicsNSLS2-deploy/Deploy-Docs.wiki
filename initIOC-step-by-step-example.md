@@ -83,7 +83,29 @@ jwlodek@HP-Z6-G4-Workstation:~/Documents/initIOC$ ls
 CONFIGURE  initIOCs.py  README.md
 ```
 
-### Step 3 - Edit `CONFIGURE`
+### Step 3 - Run the Script
+
+Next, the easiest solution is to run the script and follow instructions:
+```
+./initIOCs.py
+```
+You will be prompted to enter:
+* `IOC location` - ioc output directory (`/epics/iocs`)
+* `Binary location` - give the absolute path to the binaries on `ad-nfs`
+* `Prefix` - Please enter only the portion of the prefix before the brackets
+* `hostname`- Enter the IOC server name
+* `Name and Contact Info` - Enter your name and contact info
+* `CA subnet IP` - enter the EPICS channel access address IP
+* `driver type` - Name of areaDetector driver. Ex. `ADProsilica`
+* `IOC name` - Name of the IOC
+* `Asyn Port` - Asyn Port for the IOC
+* `Telnet Port` - the telnet port used by procserver
+* `Connection Parameter` - IP, serial etc.
+
+Once you enter all of these parameters, you should see an IOC generation message.
+Alternatively, you may use the `CONFIGURE` file as detailed below to spawn multiple IOCs at once.
+
+### Step 3b - Edit Configure
 
 Next we must edit the `CONFIGURE` file. Open it using whichever text editor you prefer - I will use nano.
 ```

@@ -85,6 +85,7 @@ CONFIGURE  initIOCs.py  README.md
 
 ### Step 3 - Run the Script
 
+Now, you have a choice of running a guided setup process, or to use an external configuration file. To use the configuration file, skip to step #4. Otherwise, proceed with this step, and you will be finished.
 Next, the easiest solution is to run the script and follow instructions:
 ```
 ./initIOCs.py
@@ -105,7 +106,8 @@ You will be prompted to enter:
 Once you enter all of these parameters, you should see an IOC generation message.
 Alternatively, you may use the `CONFIGURE` file as detailed below to spawn multiple IOCs at once.
 
-### Step 3b - Edit Configure
+
+### Step 4 - Edit Configure File (Only proceed if you skipped Step 3)
 
 Next we must edit the `CONFIGURE` file. Open it using whichever text editor you prefer - I will use nano.
 ```

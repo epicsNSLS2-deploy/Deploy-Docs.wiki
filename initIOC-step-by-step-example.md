@@ -80,18 +80,67 @@ Receiving objects: 100% (103/103), 21.57 KiB | 5.39 MiB/s, done.
 Resolving deltas: 100% (55/55), done.
 jwlodek@HP-Z6-G4-Workstation:~/Documents$ cd initIOC/
 jwlodek@HP-Z6-G4-Workstation:~/Documents/initIOC$ ls
-CONFIGURE  initIOCs.py  README.md
+CONFIGURE  initIOCs.py  README.md setup.py
 ```
 
-### Step 3 - Run the Script
+At this point it may be worthwhile to check which IOC can be deployed from your bundle. This can be done by running `initIOCs.py` with the `-s` flag as follows:
+```
+./initIOCs.py -s /ad-nfs/epics/prod/Ubuntu18
+Searching for driver executables...
 
-Now, you have a choice of running a guided setup process, or to use an external configuration file. To use the configuration file, skip to step #4. Otherwise, proceed with this step, and you will be finished.
+Bundle selected: /ad-nfs/epics/prod/Ubuntu18
+List of detected driver executables:
++-----------------------------------------------
++ ADUVC            -   /epics/prod/support/areaDetector/ADUVC/iocs/adUVCIOC/bin/linux-x86_64/adUVCApp
++ ADMerlin         -   /epics/prod/support/areaDetector/ADMerlin/iocs/merlinIOC/bin/linux-x86_64/merlinApp
++ ADPointGrey      -   /epics/prod/support/areaDetector/ADPointGrey/iocs/pointGreyIOC/bin/linux-x86_64/pointGreyApp
++ ADURL            -   /epics/prod/support/areaDetector/ADURL/iocs/urlIOC/bin/linux-x86_64/URLDriverApp
++ ADProsilica      -   /epics/prod/support/areaDetector/ADProsilica/iocs/prosilicaIOC/bin/linux-x86_64/prosilicaApp
++ ADAndor3         -   /epics/prod/support/areaDetector/ADAndor3/iocs/andor3IOC/bin/linux-x86_64/andor3App
++ ADPilatus        -   /epics/prod/support/areaDetector/ADPilatus/iocs/pilatusIOC/bin/linux-x86_64/pilatusDetectorApp
++ ADSimDetector    -   /epics/prod/support/areaDetector/ADSimDetector/iocs/simDetectorIOC/bin/linux-x86_64/simDetectorApp
+
+```
+
+### Step 3 - Understand initIOC flags
+
+Before we proceed, it is important you understand the flags allowed for by `initIOC`. To see these, run:
+```
+./initIOCs.py -h
+```
+The flags are as follows:
+
+Flag | Description
+-----|-------------
+-p / --parseconfigure | Add this flag to run from a `CONFIGURE` file
+-g / --gui | Add this flag to run from a GUI
+-l / --setlibrarypath | Add this flag for `initIOCs` to add a command to set the library path before IOC startup (useful when deploying a static build)
+-t / --template | Use a template to generate the IOC instead of collecting files from the bundle. Useful if you wish for a clean IOC (such as for `ADSimDetector`)
+-c / --clean | Generate a minimal IOC. This may cause issues with some detectors.
+-s BUNDLEPATH / --searchbundle BUNDLEPATH | Search through the bundle located at BUNDLEPATH to see which modules are compiled there
+-n NUMBER / --number NUMBER | Set the initial number for the IOC counter. (Used to generate prefixes)
+
+In most cases, you should be fine running with minimal flags, but it is beneficial to know them.
+
+### Step 4 - Choose an execution option
+
+From here, there are three possible ways to utilize `initIOCs.py`:
+* A guided process in the command line
+* Using a `CONFIGURE` file with pre-written parameters
+* Using the GUI
+
+For the first method, jump to Step #4, for the second method, jump to Step #5, and for the third method jump to Step #8.
+
+### Step 4 - Guided CLI Execution
+
+Perform this step if you wish to use the guided CLI IOC setup process.
+
 Simply run the script and follow instructions:
 ```
 ./initIOCs.py
 ```
 You will be prompted to enter:
-* `IOC location` - ioc output directory (`/epics/iocs`)
+* `IOC location` - IOC output directory (`/epics/iocs`)
 * `Binary location` - give the absolute path to the binaries on `ad-nfs`
 * `Prefix` - Please enter only the portion of the prefix before the brackets
 * `hostname`- Enter the IOC server name
@@ -105,9 +154,9 @@ You will be prompted to enter:
 
 Once you enter all of these parameters, you should see an IOC generation message.
 
-Alternatively, as explained above, you may use the `CONFIGURE` file to spawn multiple IOCs at once (see step 4).
+### Step 5 - Edit Configure File (Only proceed if you skipped Step 4)
 
-### Step 4 - Edit Configure File (Only proceed if you skipped Step 3)
+Follow This step if you wish to run `initIOCs.py` by parsing  configure file.
 
 Next we must edit the `CONFIGURE` file. Open it using whichever text editor you prefer - I will use nano.
 ```
@@ -143,8 +192,6 @@ HOSTNAME=localhost
 CA_ADDRESS=127.0.0.255
 ```
 
-### Step 4 - Select IOCs to Deploy
-
 While you have the `CONFIGURE` file open, note the table contained within it that describes which IOCs to deploy. For this example, I will deploy 3 ADSimDetector IOCs, and ADUVC IOC, and 2 ADProsilica IOCs. I will also deploy an ADLambda IOC despite my bundle distribution not having a compiled ADLambda driver, in order to demonstrate the behavior when the script cannot find the executable.
 
 Below is the table after I added all of the information to deploy these IOCs:
@@ -160,8 +207,6 @@ ADProsilica    cam-ps2          PS1            4005          IP.EXA.MPL.E
 ADLambda       cam-lambda       LAMBDA1        4006          /exam/ple/path
 ```
 The fully edited `CONFIGURE` file for this example can be seen [here](https://github.com/epicsNSLS2-deploy/Deploy-Docs/blob/master/EXAMPLE_CONFIGURE). Note that `ADSimDetector` does not require a connection parameter, and my test UVC camera uses its product ID of 25344 to connect. For Prosilica Cameras I would enter their IP address for the Cam Connection field, for Point Grey Cameras I would put their serial number etc.
-
-### Step 5 - Running the script
 
 Now that I have set all required options for my deployment, I must still run the script. As I am on Linux, I can do this with `./initIOCs.py -p`
 ```
@@ -241,8 +286,6 @@ autosave  auto_settings.req  config  envPaths  st.cmd  unique.cmd
 ```
 
 If you would like to see the generated IOCs from running this example in more detail, please see them [here](https://github.com/epicsNSLS2-deploy/Deploy-Docs/tree/master/exampleIOCs)
-
-### Step 6 - Cleanup and testing
 
 Once the script has been run and the IOCs have been deployed we are ready to do some cleanup and testing. Certain simpler IOCs such as `ADSimDetector` should be able to start without any further configuration. Let's take a look at the setup done by `initIOC`. Looking at the top of st.cmd, we see the path to the binary executable that actually starts the IOC process:
 ```
@@ -350,15 +393,7 @@ epics >
 ```
 Looks like it worked!
 
-### Guided Usage
-
-If you would like to have a guided usage for initIOCs, simply run the following:
-```
-./initIOCs.py -i
-```
-This will prompt you to enter all required information, and thus does not require the CONFIGURE file.
-
-### Using the GUI
+### Step 6 - Using the GUI (Perform this step if you didn't use steps 4 or 5)
 
 When using the GUI version of initIOC, make sure you have tkinter installed for python3, then run:
 ```

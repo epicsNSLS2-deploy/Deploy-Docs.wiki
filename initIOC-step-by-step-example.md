@@ -125,11 +125,9 @@ In most cases, you should be fine running with minimal flags, but it is benefici
 ### Step 4 - Choose an execution option
 
 From here, there are three possible ways to utilize `initIOCs.py`:
-* A guided process in the command line
-* Using a `CONFIGURE` file with pre-written parameters
-* Using the GUI
-
-For the first method, jump to Step #4, for the second method, jump to Step #5, and for the third method jump to Step #8.
+* A guided process in the command line (Jump to Step 4)
+* Using a `CONFIGURE` file with pre-written parameters (Jump to Step 5)
+* Using the GUI (Jump to Step 6)
 
 ### Step 4 - Guided CLI Execution
 

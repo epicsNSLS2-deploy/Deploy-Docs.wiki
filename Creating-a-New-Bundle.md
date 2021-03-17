@@ -15,7 +15,7 @@ sudo apt install tar
 ```
 The distro python module is used for the `installSynApps` integrated packager, and if this feature is not required then the module is optional.
 
-In addition to these packages which are required for the building process, it is recommended to run the [dependencyInstall.sh](https://github.com/epicsNSLS2-deploy/installSynApps/blob/master/scripts/dependencyInstall.sh) script prior to building in order to collect all remaining apt packages required by EPICS. The build program/scripts can also run it during the build process, but this will require you to enter your `sudo` passoword during execution, which limits the automation possibilities of the process. Note that not all of these packages are required for each detector driver or plugin, but it is simplest to install them all.
+In addition to these packages which are required for the building process, it is recommended to run the [dependencyInstall.sh](https://github.com/NSLS-II/installSynApps/blob/master/configure/dependencyInstall.sh) script prior to building in order to collect all remaining apt packages required by EPICS. The build program/scripts can also run it during the build process, but this will require you to enter your `sudo` passoword during execution, which limits the automation possibilities of the process. Note that not all of these packages are required for each detector driver or plugin, but it is simplest to install them all.
 
 On windows, you may find most dependencies online:
 * [git + tar](https://git-scm.com/download) - Make sure to select UNIX tools to get access to `tar`
